@@ -3,6 +3,7 @@ using UnityEngine;
 public class PlayerAnimationController : MonoBehaviour
 {
     [SerializeField] private Animator bodyAnimator;
+    [SerializeField] private Animator gunAnimator;
 
     private void Awake()
     {
@@ -11,6 +12,13 @@ public class PlayerAnimationController : MonoBehaviour
             Transform body = transform.Find("Body");
             if (body != null)
                 bodyAnimator = body.GetComponent<Animator>();
+        }
+
+        if (gunAnimator == null)
+        {
+            Transform gun = transform.Find("ArmPivot/Gun");
+            if (gun != null)
+                gunAnimator = gun.GetComponent<Animator>();
         }
     }
 
@@ -29,7 +37,15 @@ public class PlayerAnimationController : MonoBehaviour
 
     public void TriggerShoot()
     {
-        if (bodyAnimator != null)
-            bodyAnimator.SetTrigger("Shoot");
+        if (gunAnimator == null) return;
+
+        foreach (var param in gunAnimator.parameters)
+        {
+            if (param.name == "Shoot" && param.type == AnimatorControllerParameterType.Trigger)
+            {
+                gunAnimator.SetTrigger("Shoot");
+                return;
+            }
+        }
     }
 }

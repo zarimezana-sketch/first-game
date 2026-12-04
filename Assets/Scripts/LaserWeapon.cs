@@ -1,31 +1,21 @@
-using System.Collections;
 using UnityEngine;
 
 public class LaserWeapon : MonoBehaviour
 {
-    [Header("Точки и объекты")]
     [SerializeField] private Transform muzzlePoint;
-    [SerializeField] private GameObject muzzleFlash;
-    [SerializeField] private LineRenderer laserLine;
-
-    [Header("Параметры лазера")]
-    [SerializeField] private float maxDistance = 15f;
-    [SerializeField] private float fireCooldown = 0.2f;
-    [SerializeField] private float effectDuration = 0.06f;
-    [SerializeField] private int damage = 1;
-    [SerializeField] private LayerMask hitMask;
+    [SerializeField] private GameObject bulletPrefab;
+    [SerializeField] private PlayerAnimationController animController;
+    [SerializeField] private float fireCooldown = 0.25f;
 
     private float nextFireTime;
-    private Coroutine effectRoutine;
+    private PlayerMovement playerMovement;
 
     private void Awake()
     {
-        if (muzzleFlash != null) muzzleFlash.SetActive(false);
-        if (laserLine != null)
-        {
-            laserLine.positionCount = 2;
-            laserLine.enabled = false;
-        }
+        if (animController == null)
+            animController = GetComponentInParent<PlayerAnimationController>();
+
+        playerMovement = GetComponentInParent<PlayerMovement>();
     }
 
     private void Update()
@@ -33,54 +23,28 @@ public class LaserWeapon : MonoBehaviour
         if ((Input.GetMouseButton(0) || Input.GetKey(KeyCode.J)) && Time.time >= nextFireTime)
         {
             nextFireTime = Time.time + fireCooldown;
-            FireLaser();
+            Shoot();
         }
     }
 
-    private void FireLaser()
+    private void Shoot()
     {
-        if (muzzlePoint == null) return;
+        if (muzzlePoint == null || bulletPrefab == null) return;
 
-        Vector2 startPos = muzzlePoint.position;
-        Vector2 direction = muzzlePoint.right;
+        animController?.TriggerShoot();
 
-        RaycastHit2D hit = Physics2D.Raycast(startPos, direction, maxDistance, hitMask);
-        Vector2 endPos = hit.collider != null ? hit.point : startPos + direction * maxDistance;
+        float facingSign = 1f;
+        if (playerMovement != null)
+            facingSign = Mathf.Sign(playerMovement.transform.lossyScale.x);
+        else
+            facingSign = Mathf.Sign(transform.lossyScale.x);
 
-        if (hit.collider != null && hit.collider.TryGetComponent<EnemyHealth>(out var enemy))
+        Vector2 dir = new Vector2(facingSign, 0f);
+
+        GameObject bulletObj = Instantiate(bulletPrefab, muzzlePoint.position, Quaternion.identity);
+        if (bulletObj.TryGetComponent<Bullet>(out var bullet))
         {
-            enemy.TakeDamage(damage);
+            bullet.Launch(dir);
         }
-
-        if (effectRoutine != null)
-            StopCoroutine(effectRoutine);
-
-        effectRoutine = StartCoroutine(ShowEffects(startPos, endPos));
     }
-
-    private IEnumerator ShowEffects(Vector2 startPos, Vector2 endPos)
-    {
-        if (muzzleFlash != null)
-            muzzleFlash.SetActive(true);
-
-        if (laserLine != null)
-        {
-            laserLine.enabled = true;
-            laserLine.SetPosition(0, startPos);
-            laserLine.SetPosition(1, endPos);
-        }
-
-        yield return new WaitForSeconds(effectDuration);
-
-        if (muzzleFlash != null)
-            muzzleFlash.SetActive(false);
-
-        if (laserLine != null)
-            laserLine.enabled = false;
-    }
-}
-
-public class EnemyHealth : MonoBehaviour
-{
-    public void TakeDamage(int amount) {}
 }
