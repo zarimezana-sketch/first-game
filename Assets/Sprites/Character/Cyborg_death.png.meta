@@ -133,12 +133,12 @@ TextureImporter:
       name: Cyborg_death_0
       rect:
         serializedVersion: 2
-        x: 2
+        x: 3
         y: 0
-        width: 21
-        height: 36
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 19
+        height: 35
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -155,12 +155,12 @@ TextureImporter:
       name: Cyborg_death_1
       rect:
         serializedVersion: 2
-        x: 50
+        x: 51
         y: 0
-        width: 22
-        height: 26
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 20
+        height: 35
+      alignment: 9
+      pivot: {x: 0.5134134, y: 0.53}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -177,12 +177,12 @@ TextureImporter:
       name: Cyborg_death_2
       rect:
         serializedVersion: 2
-        x: 99
+        x: 100
         y: 0
-        width: 23
-        height: 18
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 21
+        height: 35
+      alignment: 9
+      pivot: {x: 0.5255512, y: 0.53}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -199,12 +199,12 @@ TextureImporter:
       name: Cyborg_death_3
       rect:
         serializedVersion: 2
-        x: 147
+        x: 148
         y: 0
-        width: 25
-        height: 14
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 23
+        height: 35
+      alignment: 9
+      pivot: {x: 0.50172025, y: 0.53}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -221,12 +221,12 @@ TextureImporter:
       name: Cyborg_death_4
       rect:
         serializedVersion: 2
-        x: 196
+        x: 197
         y: 0
-        width: 24
-        height: 13
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 22
+        height: 35
+      alignment: 9
+      pivot: {x: 0.5, y: 0.53}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -245,10 +245,10 @@ TextureImporter:
         serializedVersion: 2
         x: 244
         y: 0
-        width: 24
-        height: 12
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 22
+        height: 35
+      alignment: 9
+      pivot: {x: 0.47451088, y: 0.53}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -265,7 +265,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 0d8935d44c56c6543aea7b1bb69a4151
     internalID: 0
     vertices: []
     indices: 
@@ -273,7 +273,9 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":9,"pivotUnitMode":0,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
       Cyborg_death_0: 3628204691264593538
       Cyborg_death_1: -2315445908061371068
