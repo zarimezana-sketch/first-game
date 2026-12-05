@@ -70,4 +70,6 @@ public class PlayerDeath : MonoBehaviour
         yield return new WaitForSeconds(restartDelay);
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
+
+    public bool IsDead => isDead;
 }

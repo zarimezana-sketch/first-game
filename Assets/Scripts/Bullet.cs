@@ -36,6 +36,14 @@ public class Bullet : MonoBehaviour
             Destroy(gameObject);
             return;
         }
+        
+        FinalBoss boss = other.GetComponentInParent<FinalBoss>();
+        if (boss != null)
+        {
+            boss.TakeDamage(damage);
+            Destroy(gameObject);
+            return;
+        }
 
         // Уничтожаем пулю об стены/землю (если это не триггер вроде проверки земли)
         if (!other.isTrigger)

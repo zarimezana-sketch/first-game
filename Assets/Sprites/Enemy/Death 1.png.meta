@@ -1,28 +1,28 @@
 fileFormatVersion: 2
-guid: 5a0831fec35544442b18bb777ead729a
+guid: 3c2375381e5ad9247a7bc66a96f342b7
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 7441861488978599509
-    second: Attack2_0
+      213: 1951259032769554342
+    second: Death 1_0
   - first:
-      213: 8288915215451595207
-    second: Attack2_1
+      213: 6368471167873036717
+    second: Death 1_1
   - first:
-      213: 4668938655123782945
-    second: Attack2_2
+      213: -4050960299198443346
+    second: Death 1_2
   - first:
-      213: 5683539909772271658
-    second: Attack2_3
+      213: -4785202142234672720
+    second: Death 1_3
   - first:
-      213: 5764228812365489207
-    second: Attack2_4
+      213: 5880965733233872669
+    second: Death 1_4
   - first:
-      213: -1191510351576865934
-    second: Attack2_5
+      213: -2986269308058033583
+    second: Death 1_5
   - first:
-      213: -8937499057154260928
-    second: Attack2_6
+      213: -3406983991291595268
+    second: Death 1_6
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -133,155 +133,155 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Attack2_0
+      name: Death 1_0
       rect:
         serializedVersion: 2
-        x: 13
+        x: 11
         y: 0
-        width: 23
-        height: 42
+        width: 33
+        height: 50
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 55e9a36789dc64760800000000000000
-      internalID: 7441861488978599509
+      spriteID: 6a7600980c3441b10800000000000000
+      internalID: 1951259032769554342
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Attack2_1
+      name: Death 1_1
       rect:
         serializedVersion: 2
-        x: 109
+        x: 107
         y: 0
-        width: 23
-        height: 42
+        width: 38
+        height: 50
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 7c1a25ec874280370800000000000000
-      internalID: 8288915215451595207
+      spriteID: da1b36b19ca516850800000000000000
+      internalID: 6368471167873036717
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Attack2_2
+      name: Death 1_2
       rect:
         serializedVersion: 2
-        x: 204
-        y: 0
-        width: 24
-        height: 42
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 12d3eb048f66bc040800000000000000
-      internalID: 4668938655123782945
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Attack2_3
-      rect:
-        serializedVersion: 2
-        x: 298
+        x: 207
         y: 0
         width: 42
-        height: 41
+        height: 50
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: a206bbc6f6dffde40800000000000000
-      internalID: 5683539909772271658
+      spriteID: ea0111f121918c7c0800000000000000
+      internalID: -4050960299198443346
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Attack2_4
+      name: Death 1_3
       rect:
         serializedVersion: 2
-        x: 394
+        x: 305
         y: 0
-        width: 36
-        height: 42
+        width: 42
+        height: 50
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 734ed1d8097aeff40800000000000000
-      internalID: 5764228812365489207
+      spriteID: 0b10aa5310c879db0800000000000000
+      internalID: -4785202142234672720
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Attack2_5
+      name: Death 1_4
       rect:
         serializedVersion: 2
-        x: 430
-        y: 19
-        width: 9
-        height: 12
+        x: 341
+        y: 16
+        width: 6
+        height: 8
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 2736f0ce5a7e67fe0800000000000000
-      internalID: -1191510351576865934
+      spriteID: d1f46a9fc236d9150800000000000000
+      internalID: 5880965733233872669
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Attack2_6
+      name: Death 1_5
       rect:
         serializedVersion: 2
-        x: 493
+        x: 400
         y: 0
-        width: 26
-        height: 42
+        width: 46
+        height: 50
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 0408eedd5ff97f380800000000000000
-      internalID: -8937499057154260928
+      spriteID: 152ac81e2e3ae86d0800000000000000
+      internalID: -2986269308058033583
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death 1_6
+      rect:
+        serializedVersion: 2
+        x: 499
+        y: 0
+        width: 44
+        height: 50
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf53f936c16f7b0d0800000000000000
+      internalID: -3406983991291595268
       vertices: []
       indices: 
       edges: []
@@ -290,7 +290,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 2fbabf48ff7ac8f4794e377493a09cbb
     internalID: 0
     vertices: []
     indices: 
@@ -300,13 +300,13 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Attack2_0: 7441861488978599509
-      Attack2_1: 8288915215451595207
-      Attack2_2: 4668938655123782945
-      Attack2_3: 5683539909772271658
-      Attack2_4: 5764228812365489207
-      Attack2_5: -1191510351576865934
-      Attack2_6: -8937499057154260928
+      Death 1_0: 1951259032769554342
+      Death 1_1: 6368471167873036717
+      Death 1_2: -4050960299198443346
+      Death 1_3: -4785202142234672720
+      Death 1_4: 5880965733233872669
+      Death 1_5: -2986269308058033583
+      Death 1_6: -3406983991291595268
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

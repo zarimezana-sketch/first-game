@@ -1,19 +1,25 @@
 fileFormatVersion: 2
-guid: f42939f2b0a880b4fb79e20a9f14c710
+guid: a1d7c14d3cfd9ee45a2ef366762b568e
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 6677131119702308372
-    second: Attack3_1_0
+      213: -3236675104909177313
+    second: Attack3_0
   - first:
-      213: -3714963085600474324
-    second: Attack3_1_1
+      213: -6048392498854522608
+    second: Attack3_1
   - first:
-      213: -1045678810106914542
-    second: Attack3_1_2
+      213: 4769638531270534136
+    second: Attack3_2
   - first:
-      213: 4603401633227266340
-    second: Attack3_1_3
+      213: -4825729793490337222
+    second: Attack3_3
+  - first:
+      213: 710405504474814621
+    second: Attack3_4
+  - first:
+      213: -1658806294426973400
+    second: Attack3_5
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -124,89 +130,133 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Attack3_1_0
+      name: Attack3_0
       rect:
         serializedVersion: 2
-        x: 0
+        x: 12
         y: 0
-        width: 92
-        height: 75
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 46
+        height: 60
+      alignment: 9
+      pivot: {x: 0.3, y: 0.42}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 416ff8c506fe9ac50800000000000000
-      internalID: 6677131119702308372
+      spriteID: f1ec98604250513d0800000000000000
+      internalID: -3236675104909177313
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Attack3_1_1
+      name: Attack3_1
       rect:
         serializedVersion: 2
-        x: 96
+        x: 112
         y: 0
-        width: 92
-        height: 74
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 46
+        height: 60
+      alignment: 9
+      pivot: {x: 0.3, y: 0.42}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: c2b3811a1ccc17cc0800000000000000
-      internalID: -3714963085600474324
+      spriteID: 01193ab611bcf0ca0800000000000000
+      internalID: -6048392498854522608
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Attack3_1_2
+      name: Attack3_2
       rect:
         serializedVersion: 2
-        x: 192
+        x: 203
         y: 0
-        width: 97
-        height: 74
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 46
+        height: 60
+      alignment: 9
+      pivot: {x: 0.3, y: 0.42}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 2199c6699a00d71f0800000000000000
-      internalID: -1045678810106914542
+      spriteID: 8f3656b39f8213240800000000000000
+      internalID: 4769638531270534136
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Attack3_1_3
+      name: Attack3_3
       rect:
         serializedVersion: 2
-        x: 288
+        x: 307
         y: 0
-        width: 93
-        height: 75
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 46
+        height: 60
+      alignment: 9
+      pivot: {x: 0.3, y: 0.42}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 429d6f2456192ef30800000000000000
-      internalID: 4603401633227266340
+      spriteID: a324df41250970db0800000000000000
+      internalID: -4825729793490337222
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Attack3_4
+      rect:
+        serializedVersion: 2
+        x: 403
+        y: 0
+        width: 46
+        height: 60
+      alignment: 9
+      pivot: {x: 0.3, y: 0.42}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9814bcda0edbd900800000000000000
+      internalID: 710405504474814621
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Attack3_5
+      rect:
+        serializedVersion: 2
+        x: 498
+        y: 0
+        width: 46
+        height: 60
+      alignment: 9
+      pivot: {x: 0.3, y: 0.42}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82b8f75c67cbaf8e0800000000000000
+      internalID: -1658806294426973400
       vertices: []
       indices: 
       edges: []
@@ -215,7 +265,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 3b14f98c51c4ba64ab8c9c463939eb6e
     internalID: 0
     vertices: []
     indices: 
@@ -223,12 +273,16 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      Attack3_1_0: 6677131119702308372
-      Attack3_1_1: -3714963085600474324
-      Attack3_1_2: -1045678810106914542
-      Attack3_1_3: 4603401633227266340
+      Attack3_0: -3236675104909177313
+      Attack3_1: -6048392498854522608
+      Attack3_2: 4769638531270534136
+      Attack3_3: -4825729793490337222
+      Attack3_4: 710405504474814621
+      Attack3_5: -1658806294426973400
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
