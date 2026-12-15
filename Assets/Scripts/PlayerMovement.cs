@@ -6,6 +6,7 @@ public class PlayerMovement : MonoBehaviour
     [Header("Движение")]
     [SerializeField] private float moveSpeed = 6f;
     [SerializeField] private float jumpForce = 12f;
+    [SerializeField] private bool startFacingRight = true;
 
     [Header("Проверка земли")]
     [SerializeField] private Transform groundCheck;
@@ -18,17 +19,25 @@ public class PlayerMovement : MonoBehaviour
     private Rigidbody2D rb;
     private float moveInput;
     private bool isGrounded;
-    private bool facingRight = true;
+    private bool facingRight;
 
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
         if (animController == null)
             animController = GetComponent<PlayerAnimationController>();
+
+        facingRight = startFacingRight;
+        Vector3 scale = transform.localScale;
+        scale.x = Mathf.Abs(scale.x) * (facingRight ? 1f : -1f);
+        transform.localScale = scale;
     }
 
     private void Update()
     {
+        if (GameManager.Instance != null && GameManager.Instance.CurrentState != GameManager.GameState.Playing)
+            return;
+
         moveInput = Input.GetAxisRaw("Horizontal");
 
         if (moveInput > 0f && !facingRight)

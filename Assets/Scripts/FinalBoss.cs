@@ -30,6 +30,7 @@ public class FinalBoss : MonoBehaviour
 
     private int currentHealth;
     private bool isDead;
+    public bool IsDead => isDead;
     private bool isAttacking;
     private bool isDashing;
     private float attackCooldownTimer;
@@ -237,7 +238,7 @@ public class FinalBoss : MonoBehaviour
             animator.SetFloat("Speed", 0f);
             animator.SetTrigger("Die");
         }
-
+        
         Destroy(gameObject, deathDestroyDelay);
     }
 

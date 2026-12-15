@@ -20,6 +20,9 @@ public class LaserWeapon : MonoBehaviour
 
     private void Update()
     {
+        if (GameManager.Instance != null && GameManager.Instance.CurrentState != GameManager.GameState.Playing)
+        return;
+
         if ((Input.GetMouseButton(0) || Input.GetKey(KeyCode.J)) && Time.time >= nextFireTime)
         {
             nextFireTime = Time.time + fireCooldown;

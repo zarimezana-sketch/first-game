@@ -1,13 +1,10 @@
-using System.Collections;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public class PlayerDeath : MonoBehaviour
 {
     [Header("Анимация и компоненты")]
     [SerializeField] private Animator bodyAnimator;
-    [SerializeField] private GameObject weaponObject; 
-    [SerializeField] private float restartDelay = 1.2f;
+    [SerializeField] private GameObject weaponObject;
     [SerializeField] private float fallDownSpeed = -3f;
 
     private bool isDead;
@@ -38,6 +35,7 @@ public class PlayerDeath : MonoBehaviour
     {
         if (isDead) return;
         isDead = true;
+        Debug.Log("PlayerDeath.Kill()");
 
         if (movement != null)
             movement.enabled = false;
@@ -62,13 +60,28 @@ public class PlayerDeath : MonoBehaviour
             bodyAnimator.SetTrigger("Hurt");
         }
 
-        StartCoroutine(RestartLevelRoutine());
-    }
+                if (bodyAnimator != null)
+        {
+            bodyAnimator.SetBool("IsDead", true);
+            bodyAnimator.SetTrigger("Hurt");
+        }
 
-    private IEnumerator RestartLevelRoutine()
-    {
-        yield return new WaitForSeconds(restartDelay);
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        if (GameManager.Instance != null)
+        {
+            GameManager.Instance.TriggerGameOver();
+        }
+        else
+        {
+            GameManager gm = FindAnyObjectByType<GameManager>();
+            if (gm != null)
+            {
+                gm.TriggerGameOver();
+            }
+            else
+            {
+                Debug.LogError("[PlayerDeath] GameManager на сцене не найден!");
+            }
+        }
     }
 
     public bool IsDead => isDead;
