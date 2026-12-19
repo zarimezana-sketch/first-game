@@ -1,6 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
-
+//контроллер тревоги, просто
 public class AlarmController : MonoBehaviour
 {
     [Header("Звук")]

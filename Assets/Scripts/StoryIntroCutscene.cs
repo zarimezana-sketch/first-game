@@ -260,6 +260,7 @@ public class StoryIntroCutscene : MonoBehaviour
 
             // Тревога включается ровно когда злодей дошёл до кнопки
             StartAlarm();
+            MusicManager.Instance?.SwitchToMainTrack();
 
             if (bulletRoutine != null)
             {
@@ -473,6 +474,7 @@ public class StoryIntroCutscene : MonoBehaviour
     {
         if (alarmObject == null || alarmActive) return;
         alarmActive = true;
+        MusicManager.Instance?.SwitchToMainTrack();
         alarmRoutine = StartCoroutine(AlarmBlinkRoutine());
     }
 
@@ -551,6 +553,7 @@ public class StoryIntroCutscene : MonoBehaviour
         isTransitioning = true;
 
         StopAlarm();
+        MusicManager.Instance?.SwitchToMainTrack();
         if (storyRoutine != null)
         {
             StopCoroutine(storyRoutine);
