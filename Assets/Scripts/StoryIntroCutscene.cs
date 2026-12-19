@@ -224,19 +224,23 @@ public class StoryIntroCutscene : MonoBehaviour
 
             FlipToward(secondVillain, buttonTargetPoint);
             TriggerAnim(secondVillainAnimator, pressButtonTrigger);
-
+            
             Coroutine bulletRoutine = null;
-            bool bulletStarted = false;
+            bool alarmTriggered = false;
 
             while (Mathf.Abs(secondVillain.position.x - buttonTargetPoint.position.x) > 0.05f)
             {
                 float remainingDist = Mathf.Abs(secondVillain.position.x - buttonTargetPoint.position.x);
                 float estimatedTimeLeft = remainingDist / Mathf.Max(runnerSpeed, 0.01f);
 
-                if (!bulletStarted && estimatedTimeLeft <= earlyBulletLeadTime)
+                // Пулю можно пускать с упреждением, но тревогу — только в самом конце
+                if (!alarmTriggered && estimatedTimeLeft <= Mathf.Max(0.05f, earlyBulletLeadTime))
                 {
-                    bulletStarted = true;
-                    bulletRoutine = TriggerAlarmAndBullet();
+                    alarmTriggered = true;
+                    if (bulletPrefab != null && bulletSpawnPoint != null && bulletTargetPoint != null)
+                    {
+                        bulletRoutine = StartCoroutine(FlyBullet(bulletSpawnPoint.position, bulletTargetPoint.position));
+                    }
                 }
 
                 float newX = Mathf.MoveTowards(
@@ -254,15 +258,14 @@ public class StoryIntroCutscene : MonoBehaviour
                 secondVillain.position.z
             );
 
-            if (!bulletStarted)
-            {
-                bulletRoutine = TriggerAlarmAndBullet();
-            }
+            // Тревога включается ровно когда злодей дошёл до кнопки
+            StartAlarm();
 
             if (bulletRoutine != null)
             {
                 yield return bulletRoutine;
             }
+
         }
         else
         {
