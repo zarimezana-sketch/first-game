@@ -862,6 +862,53 @@ Animator:
   m_CorrespondingSourceObject: {fileID: 7579219741930381041, guid: 5aee32557f915d14dac312e74cccf3aa, type: 3}
   m_PrefabInstance: {fileID: 1059072712}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1143498672
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1143498673}
+  - component: {fileID: 1143498674}
+  m_Layer: 0
+  m_Name: CutsceneTransition
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1143498673
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1143498672}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 657.6905, y: 159.10786, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1143498674
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1143498672}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa9310c757c0a8b4193b0eb18b18e9ed, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CutsceneToLevel
+  levelSceneName: Level_01
+  duration: 17
+  allowSkip: 1
 --- !u!1 &1153566020
 GameObject:
   m_ObjectHideFlags: 0
@@ -895,7 +942,7 @@ MonoBehaviour:
   canSkip: 1
   standStillAfterStopPause: 0.45
   pauseAfterTurnBeforeStep: 0.25
-  pauseAfterStepBeforeAim: 0.25
+  pauseAfterStepBeforeAim: 0.3
   pauseAfterAimBeforeRetreat: 0.15
   player: {fileID: 435367658}
   heroWalkTarget: {fileID: 1559934160}
@@ -941,7 +988,7 @@ MonoBehaviour:
   bulletTargetPoint: {fileID: 381493500}
   bulletSpeed: 20
   alarmObject: {fileID: 2063146519}
-  alarmBlinkInterval: 0.5
+  alarmBlinkInterval: 1
 --- !u!4 &1153566022
 Transform:
   m_ObjectHideFlags: 0
@@ -1398,3 +1445,4 @@ SceneRoots:
   - {fileID: 1153566022}
   - {fileID: 86306768}
   - {fileID: 1393208534}
+  - {fileID: 1143498673}

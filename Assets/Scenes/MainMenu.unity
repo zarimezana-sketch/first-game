@@ -1052,7 +1052,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c41eabba9bc2a874cbea98fc93a6b3c6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MainMenuController
-  gameSceneName: MainLevel
+  gameSceneName: IntroCutscene
   soundButtonLabel: {fileID: 0}
   soundButtonImage: {fileID: 842860431}
   soundOnSprite: {fileID: -5233972180137678507, guid: 88bfe40a2b1f15f4b83dfe2a0e2f233d, type: 3}
