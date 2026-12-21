@@ -2838,7 +2838,7 @@ GameObject:
   - component: {fileID: 1431283230}
   - component: {fileID: 1431283229}
   - component: {fileID: 1431283228}
-  m_Layer: 7
+  m_Layer: 9
   m_Name: FinalBoss
   m_TagString: Untagged
   m_Icon: {fileID: 0}
