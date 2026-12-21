@@ -1,31 +1,32 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
-using UnityEngine.UI;
-using TMPro;
+using UnityEngine.SceneManagement; // загрузка сцены игры
+using UnityEngine.UI;// работа с Image для иконки звука
+using TMPro; // работа с TextMeshProUGUI для текста кнопки
 
+// управление глвного меню игры, звук и выход
 public class MainMenuController : MonoBehaviour
-{
-    [SerializeField] private string gameSceneName = "MainLevel";
-    [SerializeField] private TextMeshProUGUI soundButtonLabel;
-    [SerializeField] private Image soundButtonImage;
-    [SerializeField] private Sprite soundOnSprite;
-    [SerializeField] private Sprite soundOffSprite;
+{//настройки в инспекторе
+    [SerializeField] private string gameSceneName = "MainLevel"; // имя стартовой сцены 
+    [SerializeField] private TextMeshProUGUI soundButtonLabel; // текст на кнопке звука
+    [SerializeField] private Image soundButtonImage; // картинка на кнопке звука
+    [SerializeField] private Sprite soundOnSprite; // картинка для включённого звука
+    [SerializeField] private Sprite soundOffSprite;// картинка для выключенного звука
 
-    private bool isMuted;
+    private bool isMuted; // текущее состояние
 
-    private void Start()
+    private void Start() // загружает сохранённый статус звука и сразу применяет его к UI и AudioListener
     {
         isMuted = PlayerPrefs.GetInt("Muted", 0) == 1;
         ApplySoundState();
     }
 
-    public void PlayGame()
+    public void PlayGame() // сбрасывает масштаб времени и запускает сцену игры
     {
         Time.timeScale = 1f;
         SceneManager.LoadScene(gameSceneName);
     }
 
-    public void ToggleSound()
+    public void ToggleSound() // переключает звук, сохраняет в PlayerPrefs и обновляет кнопку
     {
         isMuted = !isMuted;
         PlayerPrefs.SetInt("Muted", isMuted ? 1 : 0);
@@ -33,7 +34,7 @@ public class MainMenuController : MonoBehaviour
         ApplySoundState();
     }
 
-    public void QuitGame()
+    public void QuitGame() // выходит из игры
     {
         Application.Quit();
 #if UNITY_EDITOR
@@ -41,7 +42,7 @@ public class MainMenuController : MonoBehaviour
 #endif
     }
 
-    private void ApplySoundState()
+    private void ApplySoundState() // применяет громкость, спрайт и подпись кнопки звука
     {
         AudioListener.volume = isMuted ? 0f : 1f;
 

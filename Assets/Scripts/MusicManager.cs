@@ -1,21 +1,22 @@
-using System.Collections;
+using System.Collections; // нужен для корутины последовательного проигрывания треков
 using UnityEngine;
 
+// управляет фоновой музыкой между сценами и переключает треки по событию
 public class MusicManager : MonoBehaviour
 {
-    public static MusicManager Instance { get; private set; }
+    public static MusicManager Instance { get; private set; } // единственный плеер на весь проект
 
     [Header("Треки по порядку")]
-    [SerializeField] private AudioClip trackBeforeAlarm; // 1-й трек (до нажатия кнопки/тревоги)
-    [SerializeField] private AudioClip trackMainGame;    // 2-й трек (на всю остальную игру)
-    [SerializeField] private float volume = 0.6f;
+    [SerializeField] private AudioClip trackBeforeAlarm; // 1 трек до нажатия тревоги
+    [SerializeField] private AudioClip trackMainGame;    // 2 трек на всю остальную игру
+    [SerializeField] private float volume = 0.6f;// громкость фоновой музыки
 
-    private AudioSource audioSource;
-    private bool isMuted;
+    private AudioSource audioSource; // компонент воспроизведения звука
+    private bool isMuted;// флаг отключения музыки
 
-    private void Awake()
+    private void Awake() // защита от дублей. сохраненяет между сценами и настройка AudioSource
     {
-        // Гарантируем, что музыкальный менеджер только один и не уничтожается при смене сцен
+        // гарантирует что музыкальный менеджер только один и не уничтожается при смене сцен
         if (Instance != null && Instance != this)
         {
             Destroy(gameObject);
@@ -32,30 +33,30 @@ public class MusicManager : MonoBehaviour
         }
 
         audioSource.playOnAwake = false;
-        audioSource.spatialBlend = 0f; // 2D-звук
+        audioSource.spatialBlend = 0f; 
         audioSource.volume = volume;
         audioSource.mute = isMuted;
     }
 
-    private void Start()
+    private void Start() // запускает очередь треков при старте
     {
         StartCoroutine(PlaySequence());
     }
 
-    private IEnumerator PlaySequence()
+    private IEnumerator PlaySequence() // проигрывает первый трек один раз, затем зацикливает второй
     {
-        // 1. Играем первый трек один раз
+        // играет первый трек один раз
         if (trackBeforeAlarm != null)
         {
             audioSource.loop = false;
             audioSource.clip = trackBeforeAlarm;
             audioSource.Play();
 
-            // Ждём, пока он полностью доиграет
+            // ждет пока он полностью доиграет
             yield return new WaitWhile(() => audioSource.isPlaying);
         }
 
-        // 2. Сразу после него запускаем второй трек по кругу
+        // сразу после него запускается второй трек по кругу
         if (trackMainGame != null)
         {
             audioSource.loop = true;
@@ -64,19 +65,19 @@ public class MusicManager : MonoBehaviour
         }
     }
 
-    // Если нужно переключить на 2-й трек принудительно (например, из катсцены в момент нажатия кнопки)
+    //если нужно переключить на 2 трек принудительно когда пропустили катсцену
     public void SwitchToMainTrack()
     {
         if (trackMainGame == null) return;
         if (audioSource.clip == trackMainGame && audioSource.isPlaying) return;
 
-        StopAllCoroutines();
+        StopAllCoroutines(); // обрывает ожидание 1 трека, чтобы не переключило обратно
         audioSource.loop = true;
         audioSource.clip = trackMainGame;
         audioSource.Play();
     }
 
-    // Вызов из твоей кнопки звука в MainMenu
+    // вызов из кнопки звука в MainMenu
     public void SetMute(bool muted)
     {
         isMuted = muted;

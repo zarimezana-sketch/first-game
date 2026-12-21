@@ -1,6 +1,6 @@
-using System.Collections;
+using System.Collections;// нужен для корутин типа пауз и задержек
 using UnityEngine;
-
+// по функционала точно также как у обычного врага, только добавилась доп атака у босса
 [RequireComponent(typeof(Rigidbody2D))]
 public class FinalBoss : MonoBehaviour
 {
@@ -16,10 +16,10 @@ public class FinalBoss : MonoBehaviour
     [SerializeField] private float hitDelay = 0.35f;
 
     [Header("Атака 2 — Special (таран после предупреждения)")]
-    [SerializeField] private float specialDetectRange = 8f; // дистанция, на которой босс может пойти на таран
-    [SerializeField] private float specialChargeDelay = 0.65f; // время предупреждения (кадр с сигналом)
-    [SerializeField] private float dashSpeed = 8.5f;
-    [SerializeField] private float dashDuration = 0.55f;
+    [SerializeField] private float specialDetectRange = 8f; //дистанция рывка
+    [SerializeField] private float specialChargeDelay = 0.65f; //пауза предупреждение перед рывком
+    [SerializeField] private float dashSpeed = 8.5f; // скорость рывка
+    [SerializeField] private float dashDuration = 0.55f; // длительность рывка
 
     [Header("Здоровье и смерть")]
     [SerializeField] private int maxHealth = 15;
@@ -30,9 +30,9 @@ public class FinalBoss : MonoBehaviour
 
     private int currentHealth;
     private bool isDead;
-    public bool IsDead => isDead;
+    public bool IsDead => isDead; //свойство для проверки смерти
     private bool isAttacking;
-    private bool isDashing;
+    private bool isDashing; //флаг фазы рывка
     private float attackCooldownTimer;
 
     private Rigidbody2D rb;
@@ -41,13 +41,13 @@ public class FinalBoss : MonoBehaviour
     private Transform playerTransform;
     private PlayerDeath playerDeath;
 
-    private bool canUseSpecial = true;
+    private bool canUseSpecial = true; // запрет на два рывка подряд
 
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
         currentHealth = maxHealth;
-        attackCooldownTimer = 1.2f; // небольшая пауза на старте, чтобы босс не бил в первую секунду
+        attackCooldownTimer = 1.2f; //стартовая задержка перед первой атакой
 
         if (animator == null)
             animator = GetComponentInChildren<Animator>();
@@ -77,26 +77,23 @@ public class FinalBoss : MonoBehaviour
 
         if (playerTransform != null && !targetDead && !isAttacking && attackCooldownTimer <= 0f)
         {
-            // Считаем расстояние по горизонтали (X), чтобы рост грузовика не мешал
-            float distX = Mathf.Abs(playerTransform.position.x - transform.position.x);
+            float distX = Mathf.Abs(playerTransform.position.x - transform.position.x); //дистанция только по X
 
             if (distX <= attackRange)
             {
-                // Вблизи — только обычный удар (и после него снова разрешаем Special)
-                canUseSpecial = true;
+                canUseSpecial = true; //возвращает рывок после ближней атаки
                 StartCoroutine(NormalAttackRoutine());
             }
             else if (distX <= specialDetectRange && canUseSpecial)
             {
-                // На дистанции — только таран Special (и запрещаем повторный таран подряд)
-                canUseSpecial = false;
+                canUseSpecial = false; //блокирует повторный рывок подряд
                 StartCoroutine(SpecialDashRoutine());
             }
         }
 
         if (animator != null)
         {
-            float currentSpeed = (isAttacking && !isDashing) ? 0f : Mathf.Abs(rb.linearVelocity.x);
+            float currentSpeed = (isAttacking && !isDashing) ? 0f : Mathf.Abs(rb.linearVelocity.x); // учёт isDashing в аниматоре
             animator.SetFloat("Speed", currentSpeed);
         }
     }
@@ -151,7 +148,7 @@ public class FinalBoss : MonoBehaviour
         isAttacking = false;
     }
 
-    private IEnumerator SpecialDashRoutine()
+    private IEnumerator SpecialDashRoutine() // вся корутина рывка
     {
         isAttacking = true;
         attackCooldownTimer = attackCooldown + 0.6f;
@@ -167,7 +164,6 @@ public class FinalBoss : MonoBehaviour
         if (animator != null)
             animator.SetTrigger("Special");
 
-        // Пауза на предупреждение (анимация Special с сигналом над головой)
         yield return new WaitForSeconds(specialChargeDelay);
 
         if (!isDead)
@@ -210,7 +206,7 @@ public class FinalBoss : MonoBehaviour
         {
             Die();
         }
-        else if (!isDashing) // во время рывка не сбиваем анимацию тарана
+        else if (!isDashing) // не сбивает анимацию рывка триггером Hurt
         {
             if (animator != null)
                 animator.SetTrigger("Hurt");
@@ -238,7 +234,7 @@ public class FinalBoss : MonoBehaviour
             animator.SetFloat("Speed", 0f);
             animator.SetTrigger("Die");
         }
-        
+
         Destroy(gameObject, deathDestroyDelay);
     }
 
@@ -260,6 +256,6 @@ public class FinalBoss : MonoBehaviour
         Gizmos.color = Color.red;
         Gizmos.DrawWireSphere(transform.position, attackRange);
         Gizmos.color = Color.yellow;
-        Gizmos.DrawWireSphere(transform.position, specialDetectRange);
+        Gizmos.DrawWireSphere(transform.position, specialDetectRange); // жёлтый круг детекта рывка
     }
 }

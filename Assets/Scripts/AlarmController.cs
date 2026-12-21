@@ -1,43 +1,37 @@
 using UnityEngine;
-using UnityEngine.UI;
-//контроллер тревоги, просто
-public class AlarmController : MonoBehaviour
-{
-    [Header("Звук")]
-    [SerializeField] private AudioSource alarmAudio;
-    [SerializeField] private AudioClip alarmClip;
+using UnityEngine.UI; // нужно для работы с UI Image
 
-    [Header("Визуал (опционально)")]
-    [SerializeField] private Image alarmOverlay;
-    [SerializeField] private Color activeColor = new Color(1f, 0f, 0f, 0.25f);
-    [SerializeField] private float blinkInterval = 0.4f;
+// контроллер тревоги (мигание)
+public class AlarmController : MonoBehaviour
+{// поля для inspector
+    [Header("Визуал")]
+    [SerializeField] private Image alarmOverlay; //ссылка на UI Image поверх экрана
+    [SerializeField] private Color activeColor = new Color(1f, 0f, 0f, 0.25f); //цвет и прозрачность
+    [SerializeField] private float blinkInterval = 0.4f; //интервал мигания
 
     [Header("Автозапуск")]
-    [SerializeField] private bool playOnStart = true;
-
-    private bool _isActive;
-    private float _timer;
-    private bool _blinkState;
+    [SerializeField] private bool playOnStart = true; 
+// внутреннее состояние
+    private bool _isActive; //активность тревоги
+    private float _timer;// счетчик времени
+    private bool _blinkState;//текущая фаза
 
     private void Awake()
-    {
-        if (alarmAudio == null)
-            alarmAudio = GetComponent<AudioSource>();
-
+    {//сразу включен красный фон
         ApplyOverlayState(false);
     }
 
-    private void Start()
+    private void Start() //автозапуск
     {
         if (playOnStart)
             StartAlarm();
     }
 
-    private void Update()
+    private void Update() //цикл который запускает каждый кадр
     {
-        if (!_isActive || alarmOverlay == null) return;
+        if (!_isActive || alarmOverlay == null) return; //проверка если тревога активна или картинка не привязана
 
-        _timer += Time.unscaledDeltaTime;
+        _timer += Time.unscaledDeltaTime; //секнудомер , тревога работает даже при паузе
         if (_timer >= blinkInterval)
         {
             _timer = 0f;
@@ -46,35 +40,25 @@ public class AlarmController : MonoBehaviour
         }
     }
 
-    public void StartAlarm()
+    public void StartAlarm()// показывает обьект сразу, чтоб не было в начале большой паузы
     {
         _isActive = true;
         _timer = 0f;
         _blinkState = true;
 
         ApplyOverlayState(true);
-
-        if (alarmAudio != null)
-        {
-            alarmAudio.loop = true;
-            if (alarmClip != null) alarmAudio.clip = alarmClip;
-            if (!alarmAudio.isPlaying) alarmAudio.Play();
-        }
     }
 
-    public void StopAlarm()
+    public void StopAlarm() //выключает тревогу и убирает подсветку
     {
         _isActive = false;
         _timer = 0f;
         _blinkState = false;
 
-        if (alarmAudio != null && alarmAudio.isPlaying)
-            alarmAudio.Stop();
-
         ApplyOverlayState(false);
     }
 
-    private void ApplyOverlayState(bool visible)
+    private void ApplyOverlayState(bool visible) //меняет только прозрачность, не трогая сам цвет
     {
         if (alarmOverlay == null) return;
 
@@ -83,7 +67,7 @@ public class AlarmController : MonoBehaviour
             : new Color(activeColor.r, activeColor.g, activeColor.b, 0f);
     }
 
-    private void OnDisable()
+    private void OnDisable() //гасит тревогу при переходе на след уровень
     {
         StopAlarm();
     }

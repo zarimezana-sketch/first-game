@@ -1,16 +1,17 @@
 using UnityEngine;
 
+// создаёт бесшовный прокручиваемый слой фона из двух одинаковых по ширине частей
 public class ScrollingBackgroundLayer : MonoBehaviour
 {
-    [SerializeField] private float scrollSpeed = 1f;
-    [SerializeField] private float tileWidth = 0f; // если 0 — возьмёт ширину partA сам
-    [SerializeField] private Transform partA;
-    [SerializeField] private Transform partB;
+    [SerializeField] private float scrollSpeed = 1f; // скорость движения фона влево 
+    [SerializeField] private float tileWidth = 0f; // ширина одной части
+    [SerializeField] private Transform partA; // 1 часть
+    [SerializeField] private Transform partB; // 2 часть
 
-    private float startXA;
-    private float startXB;
+    private float startXA; // начальная координата X для partA
+    private float startXB; // начальная координата X для partB
 
-    private void Start()
+    private void Start() // проверяет ссылки, вычисляет ширину тайла и запоминает стартовые позиции
     {
         if (partA == null || partB == null)
         {
@@ -31,14 +32,16 @@ public class ScrollingBackgroundLayer : MonoBehaviour
         startXB = partB.position.x;
     }
 
-    private void Update()
+    private void Update() // двигает оба куска влево и зацикливает их при сдвиге на tileWidth
     {
         if (tileWidth <= 0f || partA == null || partB == null) return;
 
+        // unscaledDeltaTime заставляет фон двигаться даже при Time.timeScale = 0 
         float step = scrollSpeed * Time.unscaledDeltaTime;
         partA.position += Vector3.left * step;
         partB.position += Vector3.left * step;
 
+        // когда partA уехал на ширину одного тайла, возвращает оба куска на старт без разрыва
         if (partA.position.x <= startXA - tileWidth)
         {
             partA.position = new Vector3(startXA, partA.position.y, partA.position.z);

@@ -1,18 +1,19 @@
-using System.Collections;
+using System.Collections; // корутины для пошагового сценария катсцены
 using UnityEngine;
-using UnityEngine.SceneManagement;
+using UnityEngine.SceneManagement; // переход на уровень после катсцены
 
+// управляет постановкой вступительной катсцены, камерой, тревогой и пропуском сцены
 public class StoryIntroCutscene : MonoBehaviour
 {
     [Header("Переход после катсцены")]
-    [SerializeField] private string nextSceneName = "Level_01";
-    [SerializeField] private bool canSkip = true;
+    [SerializeField] private string nextSceneName = "Level_01"; // имя следующей сцены 
+    [SerializeField] private bool canSkip = true; // разрешить пропуск по space/esc
 
     [Header("Паузы и тайминги")]
-    [SerializeField] private float standStillAfterStopPause = 0.45f;
-    [SerializeField] private float pauseAfterTurnBeforeStep = 0.25f;
-    [SerializeField] private float pauseAfterStepBeforeAim = 0.2f;
-    [SerializeField] private float pauseAfterAimBeforeRetreat = 0.15f;
+    [SerializeField] private float standStillAfterStopPause = 0.45f; //пауза после остановки героев
+    [SerializeField] private float pauseAfterTurnBeforeStep = 0.25f; // пауза после разворота героя
+    [SerializeField] private float pauseAfterStepBeforeAim = 0.2f; // пауза перед подъёмом ствола
+    [SerializeField] private float pauseAfterAimBeforeRetreat = 0.15f; // пауза перед отходом конвоира
 
     [Header("Герой и ствол")]
     [SerializeField] private Transform player;
@@ -22,11 +23,11 @@ public class StoryIntroCutscene : MonoBehaviour
     [SerializeField] private string speedParam = "Speed";
     [SerializeField] private string hitTrigger = "Hurt";
     [SerializeField] private float hurtPause = 0.65f;
-    [SerializeField] private bool hideGunDuringHurt = true;
+    [SerializeField] private bool hideGunDuringHurt = true; // скрыть ствол во время анимации урона
     [SerializeField] private string shootTrigger = "Attack";
     [SerializeField] private Transform gunPivot;
     [SerializeField] private Transform muzzlePoint;
-    [SerializeField] private Vector2 muzzleFallbackLocalOffset = new Vector2(1.1f, 0.08f);
+    [SerializeField] private Vector2 muzzleFallbackLocalOffset = new Vector2(1.1f, 0.08f); // запасная точка ствола
     [SerializeField] private Vector2 gunStartLocalPos = new Vector2(0.275f, -0.079f);
     [SerializeField] private float gunStartZ = -33.622f;
     [SerializeField] private Vector2 gunAimLocalPos = new Vector2(0.35f, 0.32f);
@@ -58,7 +59,7 @@ public class StoryIntroCutscene : MonoBehaviour
     [SerializeField] private Animator secondVillainAnimator;
     [SerializeField] private string pressButtonTrigger = "PressButton";
     [SerializeField] private string runnerDieTrigger = "Die";
-    [SerializeField] private float earlyBulletLeadTime = 0.18f;
+    [SerializeField] private float earlyBulletLeadTime = 0.18f; // за сколько секунд до кнопки пускать пулю с упреждением
     [SerializeField] private float runnerDieDuration = 0.3f;
 
     [Header("Пуля и тревога")]
@@ -69,12 +70,12 @@ public class StoryIntroCutscene : MonoBehaviour
     [SerializeField] private GameObject alarmObject;
     [SerializeField] private float alarmBlinkInterval = 0.2f;
 
-    private Coroutine storyRoutine;
-    private Coroutine alarmRoutine;
-    private bool alarmActive;
-    private bool isTransitioning;
+    private Coroutine storyRoutine; // основная корутина сценария
+    private Coroutine alarmRoutine; // корутина мигания тревоги
+    private bool alarmActive; // идёт ли сейчас тревога
+    private bool isTransitioning; // защита от повторного запуска перехода на уровень
 
-    private void Start()
+    private void Start() // ставит камеру на героя, прячет тревогу, задаёт стартовую позу ствола и запускает сцену
     {
         Time.timeScale = 1f;
 
@@ -101,7 +102,7 @@ public class StoryIntroCutscene : MonoBehaviour
         storyRoutine = StartCoroutine(PlayStory());
     }
 
-    private void Update()
+    private void Update() // смотрит были ли нажаты клавищи для пропуска катсцены
     {
         if (!isTransitioning && canSkip && (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Escape)))
         {
@@ -109,15 +110,15 @@ public class StoryIntroCutscene : MonoBehaviour
         }
     }
 
-    public void SkipCutscene()
+    public void SkipCutscene() // досрочно переводит на следующий уровень
     {
         if (isTransitioning) return;
         GoToNextScene();
     }
 
-    private IEnumerator PlayStory()
+    private IEnumerator PlayStory() // основной сценарий катсцены от прохода героев до перехода на уровень
     {
-        // 1. Герой и конвоир идут вперёд в стартовой позе ствола и полностью останавливаются
+        // герой и враг идут вперёд в стартовой позе ствола и полностью останавливаются
         ApplyGunPoseImmediate(gunStartLocalPos, gunStartZ);
 
         if (player != null && heroWalkTarget != null && firstVillain != null && villainWalkTarget != null)
@@ -140,7 +141,7 @@ public class StoryIntroCutscene : MonoBehaviour
             yield return new WaitForSeconds(standStillAfterStopPause);
         }
 
-        // 2. Герой получает ранение (пушку скрываем, чтобы не накладывалась на спрайт урона)
+        // герой получает ранение. пушку скрывается, чтобы не накладывалась на спрайт урона
         if (hideGunDuringHurt && gunPivot != null)
         {
             gunPivot.gameObject.SetActive(false);
@@ -155,7 +156,7 @@ public class StoryIntroCutscene : MonoBehaviour
             ApplyGunPoseImmediate(gunStartLocalPos, gunStartZ);
         }
 
-        // 3. Герой разворачивается -> враг подходит -> герой поднимает пушку -> враг отходит -> выстрел
+        // герой разворачивается, враг подходит после чего герой поднимает пушку, враг отходит и происходит выстрел
         FlipToward(player, firstVillain);
 
         if (pauseAfterTurnBeforeStep > 0f)
@@ -209,7 +210,7 @@ public class StoryIntroCutscene : MonoBehaviour
 
         yield return new WaitForSeconds(0.5f);
 
-        // 4. Камера переводится на второго злодея; он бежит/катится к кнопке, тревога и пуля срабатывают с упреждением
+        // камера переводится на второго злодея.  он бежит, нажимает на тревогу и умирает от пули 
         if (mainCamera != null && cameraButtonView != null)
         {
             yield return MoveCameraTo(cameraButtonView.position);
@@ -219,12 +220,12 @@ public class StoryIntroCutscene : MonoBehaviour
         {
             if (secondVillainAnimator != null)
             {
-                secondVillainAnimator.applyRootMotion = false;
+                secondVillainAnimator.applyRootMotion = false; // двигает вручную по x, чтобы анимация не сбивала путь
             }
 
             FlipToward(secondVillain, buttonTargetPoint);
             TriggerAnim(secondVillainAnimator, pressButtonTrigger);
-            
+
             Coroutine bulletRoutine = null;
             bool alarmTriggered = false;
 
@@ -233,7 +234,7 @@ public class StoryIntroCutscene : MonoBehaviour
                 float remainingDist = Mathf.Abs(secondVillain.position.x - buttonTargetPoint.position.x);
                 float estimatedTimeLeft = remainingDist / Mathf.Max(runnerSpeed, 0.01f);
 
-                // Пулю можно пускать с упреждением, но тревогу — только в самом конце
+                // синхрон по времени: пуля летит с заданной точки заранее, но тревога срабатывает только в самом конце
                 if (!alarmTriggered && estimatedTimeLeft <= Mathf.Max(0.05f, earlyBulletLeadTime))
                 {
                     alarmTriggered = true;
@@ -258,7 +259,7 @@ public class StoryIntroCutscene : MonoBehaviour
                 secondVillain.position.z
             );
 
-            // Тревога включается ровно когда злодей дошёл до кнопки
+            // тревога включается ровно когда злодей дошёл до кнопки
             StartAlarm();
             MusicManager.Instance?.SwitchToMainTrack();
 
@@ -266,7 +267,6 @@ public class StoryIntroCutscene : MonoBehaviour
             {
                 yield return bulletRoutine;
             }
-
         }
         else
         {
@@ -295,8 +295,8 @@ public class StoryIntroCutscene : MonoBehaviour
 
         GoToNextScene();
     }
-
-    private Coroutine TriggerAlarmAndBullet()
+//запасной вариант
+    private Coroutine TriggerAlarmAndBullet() // сразу включает тревогу и пускает пулю
     {
         StartAlarm();
         if (bulletPrefab != null && bulletSpawnPoint != null && bulletTargetPoint != null)
@@ -306,7 +306,7 @@ public class StoryIntroCutscene : MonoBehaviour
         return null;
     }
 
-    private Vector3 GetHeroMuzzleWorldPosition()
+    private Vector3 GetHeroMuzzleWorldPosition() // возвращает мировую точку вылета пули у героя
     {
         if (muzzlePoint != null)
         {
@@ -321,7 +321,7 @@ public class StoryIntroCutscene : MonoBehaviour
         return player != null ? player.position + Vector3.up * 0.4f : Vector3.zero;
     }
 
-    private IEnumerator MoveGunPoseTo(Vector2 targetLocalPos, float targetZ)
+    private IEnumerator MoveGunPoseTo(Vector2 targetLocalPos, float targetZ) // поднимает ствол 
     {
         if (gunPivot == null) yield break;
 
@@ -347,14 +347,14 @@ public class StoryIntroCutscene : MonoBehaviour
         ApplyGunPoseImmediate(targetLocalPos, targetZ);
     }
 
-    private void ApplyGunPoseImmediate(Vector2 localPos, float zAngle)
+    private void ApplyGunPoseImmediate(Vector2 localPos, float zAngle) // мгновенно ставит ствол в заданную позицию и угол
     {
         if (gunPivot == null) return;
         gunPivot.localPosition = new Vector3(localPos.x, localPos.y, gunPivot.localPosition.z);
         SetGunAngleImmediate(zAngle);
     }
 
-    private IEnumerator MoveTwoAlongX(
+    private IEnumerator MoveTwoAlongX( // параллельно ведёт двух персонажей к своим точкам 
         Transform a, Animator animA, float targetAX, float speedA,
         Transform b, Animator animB, float targetBX, float speedB)
     {
@@ -394,7 +394,7 @@ public class StoryIntroCutscene : MonoBehaviour
         SetSpeed(animB, 0f);
     }
 
-    private IEnumerator MoveAlongX(Transform target, Animator anim, float targetX, float speed)
+    private IEnumerator MoveAlongX(Transform target, Animator anim, float targetX, float speed) // ведёт один объект до цели
     {
         if (target == null) yield break;
 
@@ -411,14 +411,14 @@ public class StoryIntroCutscene : MonoBehaviour
         target.position = new Vector3(targetX, target.position.y, target.position.z);
     }
 
-    private float NormalizeAngle(float angle)
+    private float NormalizeAngle(float angle) // переводит угол в диапазон [-180..180] для корректного lerpangle
     {
         angle %= 360f;
         if (angle > 180f) angle -= 360f;
         return angle;
     }
 
-    private void SetGunAngleImmediate(float zAngle)
+    private void SetGunAngleImmediate(float zAngle) // задаёт локальный поворот ствола по z
     {
         if (gunPivot == null) return;
         Vector3 euler = gunPivot.localEulerAngles;
@@ -426,7 +426,7 @@ public class StoryIntroCutscene : MonoBehaviour
         gunPivot.localEulerAngles = euler;
     }
 
-    private IEnumerator MoveCameraTo(Vector3 targetPos)
+    private IEnumerator MoveCameraTo(Vector3 targetPos) // переводит камеру
     {
         if (mainCamera == null) yield break;
 
@@ -444,7 +444,7 @@ public class StoryIntroCutscene : MonoBehaviour
         mainCamera.transform.position = goal;
     }
 
-    private IEnumerator FlyBullet(Vector3 startPos, Vector3 endPos)
+    private IEnumerator FlyBullet(Vector3 startPos, Vector3 endPos) // спавнит пулю, поворачивает по полёту и уничтожает у цели
     {
         GameObject bullet = Instantiate(bulletPrefab, startPos, Quaternion.identity);
         Vector2 dir = (endPos - startPos).normalized;
@@ -470,7 +470,7 @@ public class StoryIntroCutscene : MonoBehaviour
         }
     }
 
-    private void StartAlarm()
+    private void StartAlarm() // включает мигание тревоги и переключает музыку на основной трек
     {
         if (alarmObject == null || alarmActive) return;
         alarmActive = true;
@@ -478,7 +478,7 @@ public class StoryIntroCutscene : MonoBehaviour
         alarmRoutine = StartCoroutine(AlarmBlinkRoutine());
     }
 
-    private void StopAlarm()
+    private void StopAlarm() // останавливает мигание и выключает объект тревоги
     {
         alarmActive = false;
         if (alarmRoutine != null)
@@ -492,7 +492,7 @@ public class StoryIntroCutscene : MonoBehaviour
         }
     }
 
-    private IEnumerator AlarmBlinkRoutine()
+    private IEnumerator AlarmBlinkRoutine() // циклически включает и выключает объект тревоги
     {
         float interval = Mathf.Max(0.02f, alarmBlinkInterval);
         while (alarmActive && alarmObject != null)
@@ -505,7 +505,7 @@ public class StoryIntroCutscene : MonoBehaviour
         }
     }
 
-    private void FlipToward(Transform actor, Transform target)
+    private void FlipToward(Transform actor, Transform target) // разворачивает персонажа лицом к цели по 
     {
         if (actor == null || target == null) return;
         Vector3 scale = actor.localScale;
@@ -517,7 +517,7 @@ public class StoryIntroCutscene : MonoBehaviour
         }
     }
 
-    private void SetSpeed(Animator anim, float value)
+    private void SetSpeed(Animator anim, float value) // задаёт float-параметр скорости в аниматоре
     {
         if (anim == null || string.IsNullOrEmpty(speedParam)) return;
         if (HasParameter(anim, speedParam, AnimatorControllerParameterType.Float))
@@ -526,7 +526,7 @@ public class StoryIntroCutscene : MonoBehaviour
         }
     }
 
-    private void TriggerAnim(Animator anim, string triggerName)
+    private void TriggerAnim(Animator anim, string triggerName) // запускает trigger в аниматоре
     {
         if (anim == null || string.IsNullOrEmpty(triggerName)) return;
         if (HasParameter(anim, triggerName, AnimatorControllerParameterType.Trigger))
@@ -535,7 +535,7 @@ public class StoryIntroCutscene : MonoBehaviour
         }
     }
 
-    private bool HasParameter(Animator anim, string paramName, AnimatorControllerParameterType type)
+    private bool HasParameter(Animator anim, string paramName, AnimatorControllerParameterType type) // проверяет наличие нужного параметра у аниматора
     {
         foreach (AnimatorControllerParameter param in anim.parameters)
         {
@@ -547,7 +547,7 @@ public class StoryIntroCutscene : MonoBehaviour
         return false;
     }
 
-    private void GoToNextScene()
+    private void GoToNextScene() // гасит тревогу, останавливает сценарий и грузит следующую сцену
     {
         if (isTransitioning) return;
         isTransitioning = true;
@@ -562,7 +562,7 @@ public class StoryIntroCutscene : MonoBehaviour
 
         if (!string.IsNullOrEmpty(nextSceneName))
         {
-            SceneManager.LoadScene(nextSceneName);
+            SceneManager.LoadScene("Level_01");
         }
     }
 }
