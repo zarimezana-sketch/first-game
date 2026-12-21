@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 1280088124046481056}
   - component: {fileID: 4229924624611568513}
   - component: {fileID: 8872334712272002363}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Gun
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -124,7 +124,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 350809212732328240}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: ArmPivot
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -160,7 +160,7 @@ GameObject:
   - component: {fileID: 8497359308561413653}
   - component: {fileID: 1459968554837350504}
   - component: {fileID: 5067679194338417761}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Body
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -280,7 +280,7 @@ GameObject:
   - component: {fileID: 7498432850245368411}
   - component: {fileID: 489084350638181970}
   - component: {fileID: 4513693037302419978}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Player
   m_TagString: Player
   m_Icon: {fileID: 0}
@@ -392,6 +392,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
   moveSpeed: 6
   jumpForce: 10
+  startFacingRight: 1
   groundCheck: {fileID: 980385908723209393}
   groundCheckRadius: 0.15
   groundLayer:
@@ -475,7 +476,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6374897596615053159}
   - component: {fileID: 6356306645601007007}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: MuzzlePoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -566,7 +567,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 980385908723209393}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: GroundCheck
   m_TagString: Untagged
   m_Icon: {fileID: 5132851093641282708, guid: 0000000000000000d000000000000000, type: 0}
@@ -598,7 +599,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4803908247406098869}
   - component: {fileID: 5841215219212208492}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Arm
   m_TagString: Untagged
   m_Icon: {fileID: 0}

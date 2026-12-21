@@ -66,12 +66,12 @@ public class MusicManager : MonoBehaviour
     }
 
     //если нужно переключить на 2 трек принудительно когда пропустили катсцену
-    public void SwitchToMainTrack()
+        public void SwitchToMainTrack()
     {
-        if (trackMainGame == null) return;
+        if (audioSource == null || trackMainGame == null) return;
         if (audioSource.clip == trackMainGame && audioSource.isPlaying) return;
 
-        StopAllCoroutines(); // обрывает ожидание 1 трека, чтобы не переключило обратно
+        StopAllCoroutines();
         audioSource.loop = true;
         audioSource.clip = trackMainGame;
         audioSource.Play();

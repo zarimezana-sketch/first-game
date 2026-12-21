@@ -69,9 +69,11 @@ public class PlayerMovement : MonoBehaviour
     }
 
     private void Flip() // отражает персонажа по оси X
-    {
-        facingRight = !facingRight;
-        Vector3 scale = transform.localScale;
-    }
+{
+    facingRight = !facingRight;
+    Vector3 scale = transform.localScale;
+    scale.x = Mathf.Abs(scale.x) * (facingRight ? 1f : -1f);
+    transform.localScale = scale;
+}
         
 }
